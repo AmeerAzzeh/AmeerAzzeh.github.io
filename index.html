@@ -41,7 +41,9 @@ nav ul a{text-decoration:none;opacity:.85}nav ul a:hover{opacity:1;text-decorati
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,72px);align-items:center}
 .hi{color:var(--lt);font-weight:600;margin:0 0 6px}
 .hero h1{font-size:clamp(38px,6vw,58px)}
-.alt{font-family:"IBM Plex Sans Arabic",Sora,sans-serif;font-size:clamp(22px,3vw,30px);color:var(--lt);margin:6px 0 18px}
+.alt{font-family:"IBM Plex Sans Arabic",Sora,sans-serif;font-size:clamp(22px,3vw,30px);color:var(--lt);margin:6px 0 0}
+.who{display:flex;align-items:center;gap:clamp(16px,2.5vw,26px);flex-wrap:wrap;margin-bottom:20px}
+.who img{flex:none;width:clamp(104px,13vw,148px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:4px solid var(--lt);box-shadow:0 0 0 6px #2a190e,0 18px 30px -12px #000a}
 .lead{font-size:18px;max-width:34em;color:#eadccb}
 .facts{list-style:none;padding:0;margin:20px 0;display:grid;gap:8px}
 .facts li{display:flex;gap:10px;align-items:baseline}
@@ -162,9 +164,14 @@ footer .cta a{border-color:#8a6646}
 <header class="hero band" id="top">
   <div class="in">
     <div>
-      <p class="hi"><span class="en">Hi, I'm</span><span class="ar">مرحباً، أنا</span></p>
-      <h1><span class="en">Ameer Alazzeh</span><span class="ar">أمير العزة</span></h1>
-      <p class="alt"><span class="en">أمير العزة</span><span class="ar">Ameer Alazzeh</span></p>
+      <div class="who">
+        <img src="me.jpg" width="480" height="480" alt="Ameer Alazzeh">
+        <div>
+          <p class="hi"><span class="en">Hi, I'm</span><span class="ar">مرحباً، أنا</span></p>
+          <h1><span class="en">Ameer Alazzeh</span><span class="ar">أمير العزة</span></h1>
+          <p class="alt"><span class="en">أمير العزة</span><span class="ar">Ameer Alazzeh</span></p>
+        </div>
+      </div>
       <p class="lead">
         <span class="en">Computer Systems Engineering student from Hebron, Palestine, working on generative AI and software engineering. I teach chess, so I like to think a few moves ahead.</span>
         <span class="ar">طالب هندسة أنظمة حاسوب من الخليل، فلسطين، بشتغل على الذكاء الاصطناعي التوليدي وهندسة البرمجيات. بدرّس شطرنج، فبحب أفكر كم نقلة لقدّام.</span>
