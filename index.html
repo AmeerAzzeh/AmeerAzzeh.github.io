@@ -119,12 +119,12 @@ h2{font-size:clamp(32px,4.4vw,46px);margin-bottom:10px}
 .sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px 40px}
 .sk h3{font-size:18px;margin-bottom:10px}
 .sk .tags li{background:var(--pan);border-color:var(--line);font-size:14px;padding:6px 12px}
-.lg{display:grid;gap:12px;margin-top:8px}
-.lg div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
-.lg span{height:12px;border-radius:999px;background:var(--pan);overflow:hidden;display:block}
-.lg span i{display:block;height:100%;background:var(--dk);border-radius:999px}
-.lg div:first-child span i{background:var(--red)}
-.lg small{grid-column:2;color:var(--mut);font-size:13px;margin-top:-8px}
+.lg{display:grid;gap:18px;margin-top:8px}
+.lg p{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:0 0 6px;font-size:15px}
+.lg small{color:var(--mut);font-size:13px}
+.lg .bar{display:block;height:10px;border-radius:999px;background:var(--pan);overflow:hidden}
+.lg .bar i{display:block;height:100%;background:var(--dk);border-radius:999px}
+.lg div:first-child .bar i{background:var(--red)}
 
 /* certs */
 .ce{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px}
@@ -284,10 +284,10 @@ footer .cta a{border-color:#8a6646}
       <div>
         <h3><span class="en">Languages</span><span class="ar">اللغات</span></h3>
         <div class="lg">
-          <div><b><span class="en">Arabic</span><span class="ar">العربية</span></b><span><i style="width:100%"></i></span><small><span class="en">Native</span><span class="ar">اللغة الأم</span></small></div>
-          <div><b><span class="en">English</span><span class="ar">الإنجليزية</span></b><span><i style="width:80%"></i></span><small><span class="en">Professional working</span><span class="ar">مستوى مهني</span></small></div>
-          <div><b><span class="en">Turkish</span><span class="ar">التركية</span></b><span><i style="width:50%"></i></span><small><span class="en">Limited working</span><span class="ar">مستوى عملي محدود</span></small></div>
-          <div><b><span class="en">Spanish</span><span class="ar">الإسبانية</span></b><span><i style="width:25%"></i></span><small><span class="en">Elementary</span><span class="ar">مبتدئ</span></small></div>
+          <div><p><b><span class="en">Arabic</span><span class="ar">العربية</span></b><small><span class="en">Native</span><span class="ar">اللغة الأم</span></small></p><span class="bar"><i style="width:100%"></i></span></div>
+          <div><p><b><span class="en">English</span><span class="ar">الإنجليزية</span></b><small><span class="en">Professional working</span><span class="ar">مستوى مهني</span></small></p><span class="bar"><i style="width:80%"></i></span></div>
+          <div><p><b><span class="en">Turkish</span><span class="ar">التركية</span></b><small><span class="en">Limited working</span><span class="ar">مستوى عملي محدود</span></small></p><span class="bar"><i style="width:50%"></i></span></div>
+          <div><p><b><span class="en">Spanish</span><span class="ar">الإسبانية</span></b><small><span class="en">Elementary</span><span class="ar">مبتدئ</span></small></p><span class="bar"><i style="width:25%"></i></span></div>
         </div>
       </div>
     </div>
