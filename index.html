@@ -110,6 +110,17 @@ h2{font-size:clamp(32px,4.4vw,46px);margin-bottom:10px}
 .flow div.o{border-color:var(--red)}
 .flow i{font-style:normal;text-align:center;color:var(--lt)}
 .flow small{color:#cdb79c;font-size:13px}
+.gal{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding-top:8px;border-top:1px solid #5a3a24}
+.gal figure{margin:0}
+.gal button{display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;background:#2a190e}
+.gal img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;transition:transform .3s}
+.gal button:hover img{transform:scale(1.04)}
+.gal figcaption{font-size:14px;color:#d9c3a6;margin-top:8px}
+#lb{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);color:#f6ecdf}
+#lb::backdrop{background:#120b07e6}
+#lb img{display:block;max-width:100%;max-height:80vh;border-radius:10px;margin:0 auto}
+#lb p{margin:10px 0 0;text-align:center}
+#lb button{position:absolute;top:8px;inset-inline-end:8px;min-width:44px;min-height:44px;border-radius:999px;border:0;background:#000a;color:#fff;font-size:22px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
 .card{background:var(--bg);border-radius:16px;padding:24px;border:1px solid var(--line)}
 .card .pc{font-size:44px;color:var(--dk)}
@@ -149,7 +160,7 @@ footer .cta a{border-color:#8a6646}
 .fine{margin-top:40px;font-size:13px;color:#a8917a}
 
 @media(max-width:900px){.hero .in,.feat,footer .in{grid-template-columns:minmax(0,1fr)}.bw{max-width:520px;width:100%;justify-self:center}}
-@media(max-width:600px){#sheet li{grid-template-columns:minmax(0,1fr)}#sheet li{gap:8px}nav ul{display:none}}
+@media(max-width:600px){#sheet li{grid-template-columns:minmax(0,1fr)}#sheet li{gap:8px}nav ul{display:none}.gal{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -250,6 +261,11 @@ footer .cta a{border-color:#8a6646}
         <div><b><span class="en">Generate</span><span class="ar">التوليد</span></b><small><span class="en">an LLM writes the answer from those passages</span><span class="ar">نموذج لغوي بيكتب الجواب من هاي المقاطع</span></small></div>
         <i aria-hidden="true">&darr;</i>
         <div class="o"><b><span class="en">A grounded answer</span><span class="ar">جواب موثّق</span></b><small><span class="en">tied to the university's own documents</span><span class="ar">مربوط بوثائق الجامعة نفسها</span></small></div>
+      </div>
+      <div class="gal">
+        <figure><button type="button"><img src="rag-team.jpg" width="1200" height="678" loading="lazy" alt="Team Git Happens at the IEEE RAG Hackathon"></button><figcaption><span class="en">Team “Git Happens” at the IEEE RAG Hackathon</span><span class="ar">فريق "Git Happens" في هاكاثون IEEE RAG</span></figcaption></figure>
+        <figure><button type="button"><img src="rag-work.jpg" width="1200" height="800" loading="lazy" alt="Building PolyGuide AI during the hackathon"></button><figcaption><span class="en">Building PolyGuide AI during the hackathon</span><span class="ar">بنشتغل على PolyGuide AI خلال الهاكاثون</span></figcaption></figure>
+        <figure><button type="button"><img src="rag-all.jpg" width="1200" height="677" loading="lazy" alt="All hackathon participants at Bethlehem University"></button><figcaption><span class="en">All participants at Bethlehem University</span><span class="ar">كل المشاركين في جامعة بيت لحم</span></figcaption></figure>
       </div>
     </article>
 
@@ -403,6 +419,15 @@ function setLang(l){const r=document.documentElement;r.dataset.l=l;r.lang=l;r.di
 document.getElementById('lang').addEventListener('click',()=>setLang(L()==='en'?'ar':'en'));
 let saved='en';try{saved=localStorage.getItem('lang')||'en'}catch(e){}
 setLang(saved);
+}
+</script>
+<dialog id="lb"><button type="button" aria-label="Close">&times;</button><img alt=""><p></p></dialog>
+<script>
+{
+const lb=document.getElementById('lb'),im=lb.querySelector('img'),cp=lb.querySelector('p');
+document.querySelector('.gal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.closest('figure'),i=b.querySelector('img');im.src=i.src;im.alt=i.alt;cp.innerHTML=f.querySelector('figcaption').innerHTML;lb.showModal()});
+lb.querySelector('button').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 }
 </script>
 </body>
