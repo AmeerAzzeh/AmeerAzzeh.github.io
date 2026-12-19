@@ -51,9 +51,9 @@ nav ul a{text-decoration:none;opacity:.85}nav ul a:hover{opacity:1;text-decorati
 .facts li{display:flex;gap:10px;align-items:baseline}
 .facts li i{font:normal 18px "Noto Sans Symbols 2",serif;color:var(--lt);flex:none}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.cta a{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:600;border:1.5px solid #c9a77d}
+.cta a,.cta .cp{display:inline-flex;gap:8px;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:600;border:1.5px solid #c9a77d}
 .cta a.p{background:var(--red);border-color:var(--red);color:#fff}
-.cta a:hover{background:#ffffff1a}.cta a.p:hover{background:#c92a2d}
+.cta a:hover,.cta .cp:hover{background:#ffffff1a}.cta a.p:hover{background:#c92a2d}
 .mail{margin-top:12px;font-size:14px;color:#cdb79c}
 
 /* board */
@@ -156,7 +156,7 @@ footer{background:var(--wal2);color:#f3e6d3}
 footer .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
 footer h2{color:#fff}
 footer p{color:#d9c3a6;margin:0}
-footer .cta a{border-color:#8a6646}
+footer .cta a,footer .cta .cp{border-color:#8a6646}
 .fine{margin-top:40px;font-size:13px;color:#a8917a}
 
 @media(max-width:900px){.hero .in,.feat,footer .in{grid-template-columns:minmax(0,1fr)}.bw{max-width:520px;width:100%;justify-self:center}}
@@ -201,6 +201,7 @@ footer .cta a{border-color:#8a6646}
       </ul>
       <div class="cta">
         <a class="p" href="mailto:azzehameer57@gmail.com"><span class="en">Email me</span><span class="ar">راسلني</span></a>
+        <button class="cp" type="button"><span class="en">Copy email</span><span class="ar">انسخ الإيميل</span></button>
         <a href="https://github.com/AmeerAzzeh">GitHub</a>
         <a href="https://www.linkedin.com/in/ameer-alazzeh-b43532388">LinkedIn</a>
         <a href="Ameer_Alazzeh_CV.pdf" download><span class="en">Download CV</span><span class="ar">حمّل السيرة الذاتية</span></a>
@@ -350,6 +351,7 @@ footer .cta a{border-color:#8a6646}
     <div>
       <div class="cta">
         <a class="p" href="mailto:azzehameer57@gmail.com"><span class="en">Email me</span><span class="ar">راسلني</span></a>
+        <button class="cp" type="button"><span class="en">Copy email</span><span class="ar">انسخ الإيميل</span></button>
         <a href="https://github.com/AmeerAzzeh">GitHub</a>
         <a href="https://www.linkedin.com/in/ameer-alazzeh-b43532388">LinkedIn</a>
       </div>
@@ -419,6 +421,14 @@ function setLang(l){const r=document.documentElement;r.dataset.l=l;r.lang=l;r.di
 document.getElementById('lang').addEventListener('click',()=>setLang(L()==='en'?'ar':'en'));
 let saved='en';try{saved=localStorage.getItem('lang')||'en'}catch(e){}
 setLang(saved);
+}
+</script>
+<script>
+{
+const E="azzehameer57@gmail.com";
+const T={en:"Copied ✓",ar:"تم النسخ ✓"};
+function legacy(){const t=document.createElement("textarea");t.value=E;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}t.remove();return ok}
+document.querySelectorAll(".cp").forEach(b=>{const html=b.innerHTML;b.addEventListener("click",async()=>{let ok=false;try{await navigator.clipboard.writeText(E);ok=true}catch(e){ok=legacy()}const l=document.documentElement.dataset.l||"en";b.textContent=ok?T[l]:E;b.setAttribute("aria-live","polite");clearTimeout(b._t);b._t=setTimeout(()=>{b.innerHTML=html},ok?2000:6000)})})
 }
 </script>
 <dialog id="lb"><button type="button" aria-label="Close">&times;</button><img alt=""><p></p></dialog>
