@@ -59,7 +59,7 @@ nav ul a{text-decoration:none;opacity:.85}nav ul a:hover{opacity:1;text-decorati
 
 /* board */
 .bw{background:#2a190e;border-radius:14px;padding:clamp(10px,2vw,18px);box-shadow:0 30px 50px -20px #000a,inset 0 1px 0 #ffffff1f}
-#board{direction:ltr;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));aspect-ratio:1;border-radius:6px;overflow:hidden;box-shadow:0 0 0 2px #1a0f08}
+#board{direction:ltr;display:grid;grid-template:repeat(8,minmax(0,1fr))/repeat(8,minmax(0,1fr));aspect-ratio:1;border-radius:6px;overflow:hidden;box-shadow:0 0 0 2px #1a0f08}
 .sq{position:relative;display:grid;place-items:center;background:var(--lt)}
 .sq.d{background:var(--dk)}
 .sq.hl::after{content:"";position:absolute;inset:0;background:#e5383b55}
@@ -150,6 +150,9 @@ h2{font-size:clamp(32px,4.4vw,46px);margin-bottom:10px}
 /* certs */
 .ce{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px}
 .ce li{padding:16px 0;border-bottom:1px solid var(--line)}
+.ce .ctf{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px 24px;align-items:center}
+.ce .gal{grid-column:auto;grid-template-columns:minmax(0,1fr);padding:0;border:0}
+.ce .gal figcaption{color:var(--mut)}
 .ce b{display:block}.ce span{color:var(--mut);font-size:15px}
 
 /* footer */
@@ -161,7 +164,7 @@ footer .cta a{border-color:#8a6646}
 .fine{margin-top:40px;font-size:13px;color:#a8917a}
 
 @media(max-width:900px){.hero .in,.feat,footer .in{grid-template-columns:minmax(0,1fr)}.bw{max-width:520px;width:100%;justify-self:center}}
-@media(max-width:600px){#sheet li{grid-template-columns:minmax(0,1fr)}#sheet li{gap:8px}nav ul{display:none}.gal{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#sheet li{grid-template-columns:minmax(0,1fr)}#sheet li{gap:8px}nav ul{display:none}.gal,.ce .ctf{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -334,6 +337,10 @@ footer .cta a{border-color:#8a6646}
     <h2><span class="en">Training and activities</span><span class="ar">الشهادات والنشاطات</span></h2>
     <p class="sub"><span class="en">Courses, programmes and the communities I am part of.</span><span class="ar">الدورات والبرامج والمجتمعات اللي أنا جزء منها.</span></p>
     <ul class="ce">
+      <li class="ctf">
+        <div class="gal"><figure><button type="button"><img src="ctf-team.jpg" width="1200" height="800" loading="lazy" alt="Team Palestinian Dragons at the IEEE Jordan CyberSecurity Challenge 2.0"></button><figcaption><span class="en">Team “Palestinian Dragons” at the competition</span><span class="ar">فريق "Palestinian Dragons" في المسابقة</span></figcaption></figure></div>
+        <div><b>IEEE Jordan CyberSecurity Challenge 2.0</b><span><span class="en">CTF competition at the Arab American University, Jenin · Dec 2026. My first cybersecurity competition; I was also chosen to represent the team in the one-hour challenge.</span><span class="ar">مسابقة CTF في الجامعة العربية الأمريكية، جنين · كانون الأول 2026. أول مسابقة أمن سيبراني إلي، وتم اختياري كمان لأمثّل الفريق بتحدي الساعة.</span></span></div>
+      </li>
       <li><b>RAG Bootcamp &amp; Hackathon</b><span><span class="en">IEEE Bethlehem University Student Branch × BinX Tech · Nov 2026</span><span class="ar">فرع IEEE الطلابي في جامعة بيت لحم × BinX Tech · تشرين الثاني 2026</span></span></li>
       <li><b>Front-End AI Engineering Scholarship</b><span>FlyRank</span></li>
       <li><b>GitHub Bootcamp</b><span><span class="en">Code Academy, Palestine Polytechnic University</span><span class="ar">Code Academy، جامعة بوليتكنك فلسطين</span></span></li>
@@ -387,7 +394,10 @@ const M=[
  {w:['c3','d4'],b:['c5','b4'],s:'6. cxd4 Bb4+',d:T('Nov 2026','تشرين الثاني 2026'),
   t:T('Under pressure: 4th place at the IEEE RAG Hackathon','تحت الضغط: المركز الرابع بهاكاثون IEEE RAG'),
   x:T('Team “Git Happens” built PolyGuide AI and placed 4th with 118 points at Bethlehem University. I wrote the business plan and gave the final pitch.','فريق "Git Happens" بنى PolyGuide AI وأخذ المركز الرابع بـ 118 نقطة في جامعة بيت لحم. أنا كتبت خطة العمل وقدّمت العرض النهائي.')},
- {w:['b1','c3'],b:null,s:'7. Nc3',d:T('Now','هلّق'),
+ {w:['b1','c3'],b:['f6','e4'],s:'7. Nc3 Nxe4',d:T('Dec 2026','كانون الأول 2026'),
+  t:T('Jumping into new territory: first cybersecurity CTF','قفزة لساحة جديدة: أول مسابقة CTF بالأمن السيبراني'),
+  x:T('Competed with team “Palestinian Dragons” in the IEEE Jordan CyberSecurity Challenge 2.0 at the Arab American University in Jenin, and represented the team in the one-hour challenge.','شاركت مع فريق "Palestinian Dragons" بمسابقة IEEE Jordan CyberSecurity Challenge 2.0 في الجامعة العربية الأمريكية بجنين، ومثّلت الفريق بتحدي الساعة.')},
+ {w:['e1','g1'],r:['h1','f1'],b:null,s:'8. O-O',d:T('Now','هلّق'),
   t:T('Next move: MiniComputer Simulator, and an internship','النقلة الجاية: MiniComputer Simulator وتدريب جديد'),
   x:T('Building a three-phase Java computer simulator with my team, and looking for AI or software engineering internships.','بنبني مع فريقي محاكي حاسوب بلغة Java على ثلاث مراحل، وبدوّر على تدريب في الذكاء الاصطناعي أو هندسة البرمجيات.')}
 ];
@@ -405,6 +415,7 @@ sheet.innerHTML=M.map((m,i)=>`<li data-i="${i}"><div class="mv">${m.s}<span clas
 function draw(){
   const p=start();let hl=[];
   for(let i=0;i<k;i++){const m=M[i];p[m.w[1]]=p[m.w[0]];delete p[m.w[0]];hl=m.w;
+    if(m.r){p[m.r[1]]=p[m.r[0]];delete p[m.r[0]]}
     if(m.b){p[m.b[1]]=p[m.b[0]];delete p[m.b[0]];hl=[...m.w,...m.b]}}
   let h='';
   for(let r=8;r>=1;r--)for(let f=0;f<8;f++){const s=F[f]+r,c=p[s],d=(f+r)%2===0;
@@ -439,7 +450,7 @@ document.querySelectorAll(".cp").forEach(b=>{const html=b.innerHTML;b.addEventLi
 <script>
 {
 const lb=document.getElementById('lb'),im=lb.querySelector('img'),cp=lb.querySelector('p');
-document.querySelector('.gal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.closest('figure'),i=b.querySelector('img');im.src=i.src;im.alt=i.alt;cp.innerHTML=f.querySelector('figcaption').innerHTML;lb.showModal()});
+document.addEventListener('click',e=>{const b=e.target.closest('.gal button');if(!b)return;const f=b.closest('figure'),i=b.querySelector('img');im.src=i.src;im.alt=i.alt;cp.innerHTML=f.querySelector('figcaption').innerHTML;lb.showModal()});
 lb.querySelector('button').addEventListener('click',()=>lb.close());
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 }
